@@ -1,25 +1,26 @@
-/* ===== ABOUT SECTION ===== */
-.about-grid {
+/* ===== ABOUT SECTION — BENTO GRID ===== */
+.about-bento {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  margin-top: 48px;
+  grid-template-columns: 1.2fr 0.8fr;
+  grid-template-rows: auto auto;
+  gap: 12px;
+  margin-top: 40px;
 }
 
-.about-card {
+.bento-card {
   background: var(--bg-secondary);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-xl);
-  padding: 32px;
-  transition: border-color var(--transition), box-shadow var(--transition);
+  padding: clamp(24px, 3vw, 36px);
+  transition: border-color 0.4s ease, box-shadow 0.4s ease;
 }
 
-.about-card:hover {
+.bento-card:hover {
   border-color: var(--border-hover);
 }
 
-/* Story card — spans full width */
-.about-story {
+/* Bio — full width */
+.bento-bio {
   grid-column: 1 / -1;
 }
 
@@ -27,21 +28,46 @@
   color: var(--text-secondary);
   line-height: 1.8;
   font-size: var(--text-body);
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
-.about-bio:last-child { margin-bottom: 0; }
+.about-bio:last-of-type { margin-bottom: 0; }
+
+.about-status-badge {
+  margin-top: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent-primary-dim);
+  border: 1px solid var(--accent-primary-border);
+  padding: 8px 18px;
+  border-radius: var(--radius-full);
+  color: var(--accent-primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.status-pulse {
+  width: 7px;
+  height: 7px;
+  background: var(--accent-primary);
+  border-radius: 50%;
+  box-shadow: var(--accent-primary-glow);
+  animation: pulse 2s infinite;
+}
 
 /* Info card */
-.about-info-item {
+.bento-info-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 12px 0;
+  padding: 11px 0;
   border-bottom: 1px solid var(--border-subtle);
 }
-.about-info-item:last-child { border-bottom: none; }
+.bento-info-row:last-child { border-bottom: none; }
 
-.about-info-label {
+.bento-label {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   color: var(--text-tertiary);
@@ -49,21 +75,21 @@
   letter-spacing: 2px;
 }
 
-.about-info-value {
+.bento-value {
   color: var(--text-primary);
   font-size: var(--text-small);
   font-weight: 500;
   text-align: right;
 }
 
-.about-building {
+.bento-building {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   color: var(--accent-emerald);
 }
 
-.about-building-dot {
+.building-dot {
   width: 6px;
   height: 6px;
   background: var(--accent-emerald);
@@ -72,74 +98,76 @@
 }
 
 /* Highlights card */
-.about-card-title {
+.bento-card-title {
   font-family: var(--font-display);
   font-size: var(--text-h3);
   font-weight: 700;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
   color: var(--text-primary);
 }
 
-.about-highlights-list {
+.bento-highlight-list {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
-.about-highlight-item {
+.bento-highlight-item {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
+  gap: 10px;
   color: var(--text-secondary);
   font-size: var(--text-small);
   line-height: 1.5;
+  transition: color 0.3s;
 }
 
-.about-highlight-icon {
+.bento-highlight-item:hover {
+  color: var(--text-primary);
+}
+
+.highlight-arrow {
   color: var(--accent-primary);
   font-weight: 600;
   flex-shrink: 0;
 }
 
 /* Connect card */
-.about-socials {
-  display: flex;
-  flex-direction: column;
+.bento-social-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 8px;
 }
 
-.about-social-link {
+.bento-social-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 16px;
+  padding: 10px 14px;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   color: var(--text-secondary);
   font-size: var(--text-small);
   font-weight: 500;
-  transition: all var(--transition);
+  text-decoration: none;
+  transition: all 0.3s ease;
 }
 
-.about-social-link:hover {
+.bento-social-item:hover {
   border-color: var(--accent-primary-border);
   color: var(--text-primary);
   background: var(--accent-primary-dim);
+  transform: translateY(-1px);
 }
 
-.about-social-arrow {
+.social-arrow {
   color: var(--text-tertiary);
-  transition: transform var(--transition), color var(--transition);
+  transition: all 0.3s ease;
+  font-size: 0.85rem;
 }
 
-.about-social-link:hover .about-social-arrow {
-  transform: translate(2px, -2px);
+.bento-social-item:hover .social-arrow {
   color: var(--accent-primary);
-}
-
-@media (max-width: 768px) {
-  .about-grid {
-    grid-template-columns: 1fr;
-  }
+  transform: translate(2px, -2px);
 }

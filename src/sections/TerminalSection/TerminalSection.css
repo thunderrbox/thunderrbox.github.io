@@ -1,20 +1,25 @@
 /* ===== TERMINAL SECTION ===== */
 .terminal-section {
-  padding-bottom: 80px;
+  padding-bottom: 60px;
 }
 
 .terminal-window {
   margin-top: 40px;
-  background: #030303; /* Extremely dark for the terminal */
+  background: #020202;
   border: 1px solid var(--border-hover);
   border-radius: var(--radius-xl);
   overflow: hidden;
-  box-shadow: 0 32px 64px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 32px 64px rgba(0, 0, 0, 0.5);
+  transition: box-shadow 0.4s ease;
+}
+
+.terminal-window:hover {
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.6), 0 0 40px rgba(212, 255, 0, 0.03);
 }
 
 .terminal-header {
   background: var(--bg-hover);
-  padding: 16px 24px;
+  padding: 14px 20px;
   display: flex;
   align-items: center;
   position: relative;
@@ -23,14 +28,14 @@
 
 .terminal-buttons {
   display: flex;
-  gap: 8px;
+  gap: 7px;
   position: absolute;
-  left: 24px;
+  left: 20px;
 }
 
 .term-btn {
-  width: 14px;
-  height: 14px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
 }
 
@@ -49,23 +54,23 @@
 }
 
 .terminal-body {
-  padding: 24px;
-  height: 400px;
+  padding: 20px;
+  height: 360px;
   overflow-y: auto;
   font-family: var(--font-mono);
   font-size: var(--text-small);
-  color: var(--accent-primary); /* Acid green text inside the dark window */
+  color: var(--accent-primary);
   line-height: 1.6;
   cursor: text;
 }
 
 /* Custom scrollbar for terminal */
-.terminal-body::-webkit-scrollbar { width: 6px; }
+.terminal-body::-webkit-scrollbar { width: 4px; }
 .terminal-body::-webkit-scrollbar-track { background: transparent; }
 .terminal-body::-webkit-scrollbar-thumb { background: var(--bg-hover); border-radius: 4px; }
 
 .terminal-line {
-  margin-bottom: 8px;
+  margin-bottom: 6px;
   word-wrap: break-word;
 }
 
@@ -79,13 +84,13 @@
 
 .prompt {
   color: var(--accent-emerald);
-  margin-right: 8px;
+  margin-right: 6px;
 }
 
 .terminal-input-line {
   display: flex;
   align-items: center;
-  margin-top: 8px;
+  margin-top: 6px;
 }
 
 .terminal-input-line input {

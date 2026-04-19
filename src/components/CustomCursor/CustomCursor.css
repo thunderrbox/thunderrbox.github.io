@@ -1,0 +1,53 @@
+body, a, button, input, textarea, select, .glass, .interactive {
+  cursor: none !important;
+}
+
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--accent-primary);
+  position: fixed;
+  top: -4px;
+  left: -4px;
+  pointer-events: none;
+  z-index: 10000;
+  transition: opacity 0.3s ease;
+}
+
+.custom-cursor {
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid var(--accent-primary-border);
+  border-radius: 50%;
+  position: fixed;
+  top: -20px;
+  left: -20px;
+  pointer-events: none;
+  z-index: 9999;
+  transition: width 0.3s ease, height 0.3s ease, top 0.3s ease, left 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, opacity 0.3s ease, filter 0.3s ease;
+}
+
+.custom-cursor.hovered {
+  width: 64px;
+  height: 64px;
+  top: -32px;
+  left: -32px;
+  background-color: var(--accent-primary-dim);
+  border-color: transparent;
+  backdrop-filter: invert(10%);
+}
+
+.custom-cursor.clicked {
+  width: 32px;
+  height: 32px;
+  top: -16px;
+  left: -16px;
+  background-color: var(--accent-primary-dim);
+}
+
+@media (hover: none) and (pointer: coarse) {
+  body, a, button, input, textarea, select, .glass, .interactive {
+    cursor: auto !important;
+  }
+}

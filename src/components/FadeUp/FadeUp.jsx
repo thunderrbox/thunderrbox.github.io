@@ -1,18 +1,20 @@
-import { useRef, useCallback } from 'react';
-import { useIntersectionObserver } from '../../hooks/useIntersectionObserver.js';
+import { motion } from 'framer-motion';
 
-export default function FadeUp({ children, className = '', delay = 0, yOffset = 30, stagger = false, staggerDelay = 0.08 }) {
-  const [ref, isVisible] = useIntersectionObserver({ threshold: 0.1 });
-
-  const style = {
-    opacity: isVisible ? 1 : 0,
-    transform: isVisible ? 'translateY(0)' : `translateY(${yOffset}px)`,
-    transition: `opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1) ${delay}s, transform 0.6s cubic-bezier(0.4, 0, 0.2, 1) ${delay}s`,
-  };
-
+export default function FadeUp({ children, className = '', delay = 0, yOffset = 30 }) {
   return (
-    <div ref={ref} className={className} style={style}>
+    <motion.div
+      className={className}
+      initial={{ opacity: 0, y: yOffset }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{ 
+        duration: 0.8, 
+        delay: delay, 
+        type: "spring", 
+        bounce: 0.35 
+      }}
+    >
       {children}
-    </div>
+    </motion.div>
   );
 }

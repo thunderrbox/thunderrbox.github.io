@@ -1,0 +1,48 @@
+/* ===== GRID DIVIDER ===== */
+.grid-divider {
+  position: relative;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 5%);
+  gap: 0;
+}
+
+.grid-divider-line {
+  flex: 1;
+  height: 1px;
+  background: var(--border-subtle);
+}
+
+.grid-divider-cross {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.grid-divider-cross::before,
+.grid-divider-cross::after {
+  content: '';
+  position: absolute;
+  background: var(--border-hover);
+}
+
+.grid-divider-cross::before {
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  transform: translateY(-50%);
+}
+
+.grid-divider-cross::after {
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  transform: translateX(-50%);
+}

@@ -1,6 +1,6 @@
 /* ===== RESUME SECTION ===== */
 .resume-section {
-  max-width: 1000px;
+  max-width: 900px;
 }
 
 .resume-container {
@@ -11,7 +11,7 @@
 }
 
 .resume-header {
-  padding: 24px 32px;
+  padding: clamp(20px, 3vw, 28px) clamp(20px, 3vw, 32px);
   border-bottom: 1px solid var(--border-subtle);
   display: flex;
   justify-content: space-between;
@@ -32,10 +32,10 @@
 }
 
 .resume-viewer {
-  height: 80vh;
-  min-height: 600px;
+  height: 75vh;
+  min-height: 500px;
   width: 100%;
-  background: #fff; /* PDF is usually white, good contrast */
+  background: #fff;
 }
 
 .resume-fallback {
@@ -47,9 +47,4 @@
   gap: 16px;
   background: var(--bg-tertiary);
   color: var(--text-secondary);
-}
-
-@media (max-width: 768px) {
-  .resume-header { padding: 20px; flex-direction: column; text-align: center; }
-  .resume-viewer { height: 60vh; }
 }

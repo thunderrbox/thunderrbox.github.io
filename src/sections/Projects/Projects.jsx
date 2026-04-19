@@ -1,63 +1,73 @@
 import { useState } from 'react';
 import FadeUp from '../../components/FadeUp/FadeUp.jsx';
+import TiltCard from '../../components/TiltCard/TiltCard.jsx';
 import { PROJECTS } from '../../data/projects.js';
 import './Projects.css';
 
 function ProjectCard({ project, index, onClick }) {
+  const num = String(index + 1).padStart(2, '0');
+  const isFeatured = index === 0;
+
   return (
     <FadeUp delay={0.1 + index * 0.1}>
-      <div className={`project-card ${project.featured ? 'featured' : ''}`} onClick={() => onClick(project)}>
-        <div className="project-card-header">
-          <div className="project-card-meta">
-            <span className={`project-status-badge ${project.status}`}>
-              {project.status === 'ongoing' ? '● In Progress' : '✓ Completed'}
-            </span>
+      <TiltCard className={`project-card ${isFeatured ? 'featured' : ''}`} options={{ max: 2, scale: 1.01 }}>
+        <div onClick={() => onClick(project)} style={{ cursor: 'pointer', height: '100%' }}>
+          {isFeatured && <div className="featured-accent-line" />}
+          
+          <div className="project-card-header">
+            <div className="project-card-meta">
+              <span className="project-number">{num}</span>
+              <span className={`project-status-badge ${project.status}`}>
+                {project.status === 'ongoing' ? '● In Progress' : '✓ Completed'}
+              </span>
+            </div>
             <span className="project-year">{project.year}</span>
           </div>
+
           <h3 className="project-card-title">{project.title}</h3>
           <p className="project-card-subtitle">{project.subtitle}</p>
-        </div>
 
-        <div className="project-card-body">
-          <div className="project-storytelling">
-            <div className="project-story-item">
-              <span className="project-story-label">Problem</span>
-              <p className="project-story-text">{project.problem}</p>
+          <div className="project-card-body">
+            <div className="project-story-grid">
+              <div className="project-story-item">
+                <span className="project-story-label">Problem</span>
+                <p className="project-story-text">{project.problem}</p>
+              </div>
+              <div className="project-story-item">
+                <span className="project-story-label">Solution</span>
+                <p className="project-story-text">{project.solution}</p>
+              </div>
             </div>
-            <div className="project-story-item">
-              <span className="project-story-label">Solution</span>
-              <p className="project-story-text">{project.solution}</p>
-            </div>
-          </div>
 
-          {project.architecture && (
-            <div className="project-architecture">
-              <span className="project-arch-label">Architecture</span>
-              <code className="project-arch-flow">{project.architecture}</code>
-            </div>
-          )}
-        </div>
-
-        <div className="project-card-footer">
-          <div className="project-stack-pills">
-            {project.stack.map(tech => (
-              <span key={tech} className="project-tech-pill">{tech}</span>
-            ))}
-          </div>
-          <div className="project-card-links">
-            {project.github && (
-              <a href={project.github} className="project-link-btn" target="_blank" rel="noopener noreferrer" onClick={e => e.stopPropagation()}>
-                GitHub ↗
-              </a>
-            )}
-            {project.demo && (
-              <a href={project.demo} className="project-link-btn primary" target="_blank" rel="noopener noreferrer" onClick={e => e.stopPropagation()}>
-                Live Demo ↗
-              </a>
+            {project.architecture && (
+              <div className="project-architecture">
+                <span className="project-arch-label">Architecture</span>
+                <code className="project-arch-flow">{project.architecture}</code>
+              </div>
             )}
           </div>
+
+          <div className="project-card-footer">
+            <div className="project-stack-pills">
+              {project.stack.map(tech => (
+                <span key={tech} className="project-tech-pill">{tech}</span>
+              ))}
+            </div>
+            <div className="project-card-links">
+              {project.github && (
+                <a href={project.github} className="project-link-btn" target="_blank" rel="noopener noreferrer" onClick={e => e.stopPropagation()}>
+                  GitHub ↗
+                </a>
+              )}
+              {project.demo && (
+                <a href={project.demo} className="project-link-btn primary" target="_blank" rel="noopener noreferrer" onClick={e => e.stopPropagation()}>
+                  Live ↗
+                </a>
+              )}
+            </div>
+          </div>
         </div>
-      </div>
+      </TiltCard>
     </FadeUp>
   );
 }

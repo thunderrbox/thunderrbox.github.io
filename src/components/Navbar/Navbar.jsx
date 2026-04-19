@@ -1,38 +1,45 @@
 import { useState, useEffect } from 'react';
 import { PERSONAL_INFO } from '../../data/personalInfo.js';
+import { useScrollProgress } from '../../hooks/useScrollProgress.js';
 import './Navbar.css';
 
 const NAV_LINKS = [
-  { label: 'About',        path: '/#about' },
-  { label: 'Projects',     path: '/#projects' },
-  { label: 'Skills',       path: '/#skills' },
-  { label: 'Blogs',        path: '/#blogs' },
-  { label: 'Experience',   path: '/#experience' },
-  { label: 'Achievements', path: '/#achievements' },
-  { label: 'Contact',      path: '/contact' },
+  { label: 'About',        href: '#about' },
+  { label: 'Projects',     href: '#projects' },
+  { label: 'Skills',       href: '#skills' },
+  { label: 'Blogs',        href: '#blogs' },
+  { label: 'Experience',   href: '#experience' },
+  { label: 'Achievements', href: '#achievements' },
+  { label: 'Contact',      href: '#contact' },
 ];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
   const [theme, setTheme] = useState('dark');
+  const progress = useScrollProgress();
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 50);
-      const sections = ['about', 'projects', 'skills', 'blogs', 'experience', 'achievements', 'terminal'];
-      let cur = '';
-      sections.forEach(id => {
-        const el = document.getElementById(id);
-        if (el && window.scrollY >= el.offsetTop - 200) cur = id;
-      });
-      setActive(cur);
-    };
+    const onScroll = () => setScrolled(window.scrollY > 50);
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  useEffect(() => {
+    const saved = localStorage.getItem('theme') || 'dark';
+    setTheme(saved);
+    document.documentElement.setAttribute('data-theme', saved);
+  }, []);
+
+  useEffect(() => {
+    if (menuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => { document.body.style.overflow = ''; };
+  }, [menuOpen]);
 
   const toggleTheme = () => {
     const next = theme === 'dark' ? 'light' : 'dark';
@@ -41,73 +48,78 @@ export default function Navbar() {
     localStorage.setItem('theme', next);
   };
 
-  useEffect(() => {
-    const saved = localStorage.getItem('theme') || 'dark';
-    setTheme(saved);
-    document.documentElement.setAttribute('data-theme', saved);
-  }, []);
-
   return (
     <>
+      {/* Scroll progress bar */}
+      <div className="scroll-progress" style={{ width: `${progress}%` }} />
+
       <nav className={`navbar ${scrolled ? 'scrolled' : ''}`} id="navbar">
         <a href="#hero" className="nav-logo">
           <span className="logo-name">AR</span>
           <span className="logo-dot">.</span>
         </a>
 
-        <ul className="nav-links">
-          {NAV_LINKS.map(l => {
-            const isActive = l.path === '/contact' 
-              ? window.location.pathname === '/contact'
-              : active === l.path.replace('/#', '');
-              
-            return (
-              <li key={l.path}>
-                <a
-                  href={l.path}
-                  className={isActive ? 'active' : ''}
-                  onClick={() => setMenuOpen(false)}
-                >
-                  {l.label}
-                </a>
-              </li>
-            );
-          })}
-        </ul>
+        {/* Desktop Links */}
+        <div className="nav-desktop-links">
+          {NAV_LINKS.map(l => (
+            <a key={l.href} href={l.href} className="nav-desktop-link">{l.label}</a>
+          ))}
+        </div>
 
         <div className="nav-right">
+          <a href={PERSONAL_INFO.resumePdf} className="nav-resume-btn" download="Abhijeet_Singh_Rana_Resume.pdf">
+            Resume
+          </a>
           <button className="theme-toggle" onClick={toggleTheme} aria-label="Toggle theme">
             <span className="theme-icon">{theme === 'dark' ? '☀' : '◑'}</span>
           </button>
-          <a
-            href={PERSONAL_INFO.resumePdf}
-            className="btn-primary nav-resume-btn"
-            download="Abhijeet_Singh_Rana_Resume.pdf"
-          >
-            Resume ↓
-          </a>
           <button
-            className="hamburger"
+            className={`hamburger ${menuOpen ? 'active' : ''}`}
             onClick={() => setMenuOpen(o => !o)}
             aria-label="Toggle menu"
           >
-            <span className={menuOpen ? 'open' : ''} />
-            <span className={menuOpen ? 'open' : ''} />
-            <span className={menuOpen ? 'open' : ''} />
+            <span />
+            <span />
+            <span />
           </button>
         </div>
       </nav>
 
-      {/* Mobile menu */}
-      <div className={`mob-menu ${menuOpen ? 'open' : ''}`}>
-        {NAV_LINKS.map(l => (
-          <a key={l.href} href={l.href} onClick={() => setMenuOpen(false)}>
-            {l.label}
-          </a>
-        ))}
-        <a href={PERSONAL_INFO.resumePdf} download="Abhijeet_Singh_Rana_Resume.pdf" className="mob-resume">
-          ↓ Download Resume
-        </a>
+      {/* Full-screen overlay menu */}
+      <div className={`nav-overlay ${menuOpen ? 'open' : ''}`}>
+        <div className="nav-overlay-content">
+          <div className="nav-overlay-links">
+            {NAV_LINKS.map((l, i) => (
+              <a
+                key={l.href}
+                href={l.href}
+                className="nav-overlay-link"
+                style={{ animationDelay: `${0.05 + i * 0.06}s` }}
+                onClick={() => setMenuOpen(false)}
+              >
+                <span className="nav-link-number">0{i + 1}</span>
+                <span className="nav-link-text">{l.label}</span>
+                <span className="nav-link-arrow">→</span>
+              </a>
+            ))}
+          </div>
+
+          <div className="nav-overlay-footer">
+            <a
+              href={PERSONAL_INFO.resumePdf}
+              className="btn-primary"
+              download="Abhijeet_Singh_Rana_Resume.pdf"
+              onClick={() => setMenuOpen(false)}
+            >
+              Download Resume ↓
+            </a>
+            <div className="nav-overlay-socials">
+              <a href={PERSONAL_INFO.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href={PERSONAL_INFO.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a href={PERSONAL_INFO.leetcode} target="_blank" rel="noopener noreferrer">LeetCode</a>
+            </div>
+          </div>
+        </div>
       </div>
     </>
   );

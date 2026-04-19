@@ -1,5 +1,8 @@
-import { Routes, Route } from 'react-router-dom';
+import CustomCursor from './components/CustomCursor/CustomCursor.jsx';
 import Navbar from './components/Navbar/Navbar.jsx';
+import SocialSidebar from './components/SocialSidebar/SocialSidebar.jsx';
+import MarqueeStats from './components/MarqueeStats/MarqueeStats.jsx';
+import GridDivider from './components/GridDivider/GridDivider.jsx';
 import Hero from './sections/Hero/Hero.jsx';
 import About from './sections/About/About.jsx';
 import Projects from './sections/Projects/Projects.jsx';
@@ -13,35 +16,41 @@ import Resume from './sections/Resume/Resume.jsx';
 import Contact from './sections/Contact/Contact.jsx';
 import Footer from './sections/Footer/Footer.jsx';
 
-function Home() {
-  return (
-    <main>
-      <Hero />
-      <About />
-      <Projects />
-      <Skills />
-      <Blogs />
-      <Experience />
-      <Education />
-      <Achievements />
-      <TerminalSection />
-      <Resume />
-    </main>
-  );
-}
-
 function App() {
   return (
     <>
       <div className="ambient-glow-left" />
       <div className="ambient-glow-right" />
       
-      <Navbar />
+      <CustomCursor />
       
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/contact" element={<Contact />} />
-      </Routes>
+      <Navbar />
+      <SocialSidebar />
+      
+      <main>
+        <Hero />
+        <MarqueeStats />
+        <GridDivider />
+        <About />
+        <GridDivider />
+        <Projects />
+        <GridDivider />
+        <Skills />
+        <GridDivider />
+        <Blogs />
+        <GridDivider />
+        <Experience />
+        <GridDivider />
+        <Education />
+        <GridDivider />
+        <Achievements />
+        <GridDivider />
+        <TerminalSection />
+        <GridDivider />
+        <Resume />
+        <GridDivider />
+        <Contact />
+      </main>
       
       <Footer />
     </>

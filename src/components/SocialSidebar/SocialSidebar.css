@@ -1,0 +1,52 @@
+/* ===== FLOATING SOCIAL SIDEBAR ===== */
+.social-sidebar {
+  position: fixed;
+  left: clamp(10px, 2vw, 24px);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  z-index: 100;
+  animation: fadeIn 1s ease 1.5s both;
+}
+
+.social-sidebar::after {
+  content: '';
+  width: 1px;
+  height: 32px;
+  background: linear-gradient(to bottom, var(--border-hover), transparent);
+  margin-top: 4px;
+}
+
+.social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-tertiary);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  background: rgba(5, 5, 5, 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+[data-theme="light"] .social-link {
+  background: rgba(249, 249, 247, 0.8);
+}
+
+.social-link:hover {
+  color: var(--accent-primary);
+  border-color: var(--accent-primary-border);
+  transform: scale(1.2);
+  box-shadow: var(--accent-primary-glow);
+}
+
+.social-link svg {
+  width: 15px;
+  height: 15px;
+}
