@@ -461,58 +461,12 @@ section {
   height: 16px;
 }
 
-/* ===== AMBIENT GLOWS ===== */
-.ambient-glow-left {
-  position: fixed;
-  top: -20vw;
-  left: -20vw;
-  width: 50vw;
-  height: 50vw;
-  background: radial-gradient(circle at center, rgba(212, 255, 0, 0.03) 0%, rgba(0,0,0,0) 60%);
-  border-radius: 50%;
-  filter: blur(100px);
-  z-index: -1;
-  pointer-events: none;
-  animation: floatGlow 15s alternate infinite ease-in-out;
-}
 
-.ambient-glow-right {
-  position: fixed;
-  bottom: -20vw;
-  right: -20vw;
-  width: 55vw;
-  height: 55vw;
-  background: radial-gradient(circle at center, rgba(16, 185, 129, 0.025) 0%, rgba(0,0,0,0) 60%);
-  border-radius: 50%;
-  filter: blur(120px);
-  z-index: -1;
-  pointer-events: none;
-  animation: floatGlow 15s alternate infinite ease-in-out reverse;
-}
 
-.ambient-glow-mouse {
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle at center, rgba(212, 255, 0, 0.04) 0%, rgba(0,0,0,0) 50%);
-  border-radius: 50%;
-  filter: blur(90px);
-  z-index: -2;
-  pointer-events: none;
-  opacity: 0;
-  animation: fadeIn 2s ease 1s forwards;
-}
 
-[data-theme="light"] .ambient-glow-mouse {
-  background: radial-gradient(circle at center, rgba(138, 180, 0, 0.08) 0%, rgba(0,0,0,0) 50%);
-}
 
 /* ===== KEYFRAMES ===== */
-@keyframes floatGlow {
-  0% { transform: translate(0, 0) scale(1) rotate(0deg); }
-  33% { transform: translate(6vw, 4vw) scale(1.08) rotate(5deg); }
-  66% { transform: translate(2vw, 8vw) scale(0.95) rotate(-5deg); }
-  100% { transform: translate(12vw, 0vw) scale(1.1) rotate(10deg); }
-}
+
 
 @keyframes fadeInUp {
   from { opacity: 0; transform: translateY(32px); }
