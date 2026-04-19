@@ -3,20 +3,41 @@
   position: relative;
   min-height: 100vh;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: calc(var(--navbar-h) + 40px) clamp(20px, 5vw, 5%) 60px;
-  max-width: var(--max-width);
-  margin: 0 auto;
-  text-align: center;
+  padding: calc(var(--navbar-h) + 40px) clamp(20px, 5vw, 5%) 80px;
+  overflow: hidden;
+  z-index: 1;
 }
 
-.hero-content {
+.hero-container {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 0;
+  gap: 60px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+@media (min-width: 1024px) {
+  .hero-container {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  .hero-content {
+    flex: 1.2;
+    max-width: 65%;
+  }
+
+  .hero-visuals {
+    flex: 0.8;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
 }
 
 /* Availability Pill */
@@ -166,3 +187,89 @@
   animation: scrollDown 2s ease-in-out infinite;
   border-radius: 1px;
 }
+
+/* ===== AVATAR & CODE VISUALS ===== */
+.hero-avatar-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+}
+
+.hero-avatar {
+  width: 100%;
+  border-radius: 20px;
+  filter: drop-shadow(0 20px 40px rgba(212, 255, 0, 0.15));
+  object-fit: contain;
+}
+
+.hero-code-card {
+  position: absolute;
+  bottom: -30px;
+  left: -50px;
+  background: rgba(10, 10, 10, 0.7);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 16px;
+  min-width: 320px;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+  z-index: 10;
+}
+
+[data-theme="light"] .hero-code-card {
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+}
+
+@media (max-width: 768px) {
+  .hero-code-card {
+    left: 0;
+    bottom: -60px;
+    transform: scale(0.85);
+  }
+}
+
+.code-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.code-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.code-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.dot-r { background: #FF5F56; }
+.dot-y { background: #FFBD2E; }
+.dot-g { background: #27C93F; }
+
+.code-title {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+.code-body {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin: 0;
+  text-align: left;
+}
+
+.token-keyword { color: #FF7B72; }
+.token-variable { color: #79C0FF; }
+.token-string { color: #A5D6FF; }
+.token-number { color: #d2a8ff; }
