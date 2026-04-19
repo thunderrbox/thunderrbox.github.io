@@ -204,15 +204,16 @@
 
 .hero-code-card {
   position: absolute;
-  bottom: -30px;
-  left: -50px;
+  bottom: -20px;
+  left: -30px;
   background: rgba(10, 10, 10, 0.7);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
   border: 1px solid var(--border-subtle);
   border-radius: 12px;
   padding: 16px;
-  min-width: 320px;
+  width: calc(100% + 40px);
+  max-width: 360px;
   box-shadow: 0 30px 60px rgba(0,0,0,0.5);
   z-index: 10;
 }
@@ -267,9 +268,18 @@
   line-height: 1.6;
   margin: 0;
   text-align: left;
+  white-space: pre-wrap;
+  word-wrap: break-word;
 }
 
 .token-keyword { color: #FF7B72; }
 .token-variable { color: #79C0FF; }
 .token-string { color: #A5D6FF; }
 .token-number { color: #d2a8ff; }
+
+/* Light Mode Syntax Highlighting */
+[data-theme="light"] .code-body { color: #24292e; }
+[data-theme="light"] .token-keyword { color: #d73a49; }
+[data-theme="light"] .token-variable { color: #005cc5; }
+[data-theme="light"] .token-string { color: #032f62; }
+[data-theme="light"] .token-number { color: #005cc5; }
