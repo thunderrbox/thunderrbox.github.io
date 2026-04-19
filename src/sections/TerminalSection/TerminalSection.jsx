@@ -9,11 +9,11 @@ export default function TerminalSection() {
     { type: 'system', text: `Type 'help' to see available commands.` },
   ]);
   const [input, setInput] = useState('');
-  const bottomRef = useRef(null);
+  const bodyRef = useRef(null);
 
   useEffect(() => {
-    if (bottomRef.current) {
-      bottomRef.current.scrollIntoView({ behavior: 'smooth' });
+    if (bodyRef.current) {
+      bodyRef.current.scrollTop = bodyRef.current.scrollHeight;
     }
   }, [history]);
 
@@ -74,7 +74,7 @@ export default function TerminalSection() {
             <div className="terminal-title">guest@{PERSONAL_INFO.handle}: ~</div>
           </div>
           
-          <div className="terminal-body" onClick={() => document.getElementById('term-input').focus()}>
+          <div className="terminal-body" ref={bodyRef} onClick={() => document.getElementById('term-input').focus()}>
             {history.map((line, i) => (
               <div key={i} className={`terminal-line ${line.type}`}>
                 {line.type === 'user' && <span className="prompt">guest@abhi:~$ </span>}
@@ -93,7 +93,6 @@ export default function TerminalSection() {
                 spellCheck="false"
               />
             </form>
-            <div ref={bottomRef} />
           </div>
         </div>
       </FadeUp>
