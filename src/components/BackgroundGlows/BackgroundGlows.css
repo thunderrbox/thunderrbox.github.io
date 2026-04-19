@@ -17,19 +17,19 @@
   height: 200vh;
   background-size: 60px 60px;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
   transform: perspective(600px) rotateX(60deg) translateY(-100px) translateZ(-200px);
   transform-origin: top center;
   animation: bgGridMove 15s linear infinite;
-  mask-image: linear-gradient(to bottom, transparent 5%, black 40%, transparent 80%);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 5%, black 40%, transparent 80%);
+  mask-image: linear-gradient(to bottom, transparent 2%, black 60%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 2%, black 60%, transparent 100%);
 }
 
 [data-theme="light"] .aurora-grid {
   background-image:
-    linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+    linear-gradient(to right, rgba(0, 0, 0, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.08) 1px, transparent 1px);
 }
 
 /* Aurora Organic Blobs */
@@ -46,7 +46,7 @@
   left: -10vw;
   width: 60vw;
   height: 60vw;
-  background: radial-gradient(circle, rgba(212, 255, 0, 0.04) 0%, transparent 60%);
+  background: radial-gradient(circle, rgba(212, 255, 0, 0.12) 0%, transparent 60%);
   animation: auroraFloat1 20s infinite ease-in-out alternate;
 }
 
@@ -55,7 +55,7 @@
   right: -10vw;
   width: 70vw;
   height: 70vw;
-  background: radial-gradient(circle, rgba(16, 185, 129, 0.04) 0%, transparent 60%);
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.12) 0%, transparent 60%);
   animation: auroraFloat2 25s infinite ease-in-out alternate-reverse;
 }
 
@@ -64,7 +64,7 @@
   left: 30%;
   width: 50vw;
   height: 50vw;
-  background: radial-gradient(circle, rgba(245, 158, 11, 0.02) 0%, transparent 60%);
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.08) 0%, transparent 60%);
   animation: auroraFloat3 30s infinite linear;
 }
 
@@ -75,7 +75,7 @@
 .ambient-glow-mouse {
   width: 500px;
   height: 500px;
-  background: radial-gradient(circle at center, rgba(212, 255, 0, 0.06) 0%, rgba(0,0,0,0) 50%);
+  background: radial-gradient(circle at center, rgba(212, 255, 0, 0.15) 0%, rgba(0,0,0,0) 50%);
   border-radius: 50%;
   filter: blur(80px);
   z-index: 10;
@@ -86,7 +86,7 @@
 }
 
 [data-theme="light"] .ambient-glow-mouse {
-  background: radial-gradient(circle at center, rgba(138, 180, 0, 0.08) 0%, rgba(0,0,0,0) 50%);
+  background: radial-gradient(circle at center, rgba(138, 180, 0, 0.2) 0%, rgba(0,0,0,0) 50%);
   mix-blend-mode: multiply;
 }
 

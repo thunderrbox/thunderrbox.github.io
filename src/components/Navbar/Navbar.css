@@ -90,7 +90,8 @@
   color: #050505;
 }
 
-.theme-toggle {
+.theme-toggle,
+.nav-icon-btn {
   background: none;
   border: 1px solid var(--border-subtle);
   border-radius: 50%;
@@ -104,7 +105,8 @@
   color: var(--text-secondary);
   font-size: 0.9rem;
 }
-.theme-toggle:hover {
+.theme-toggle:hover,
+.nav-icon-btn:hover {
   border-color: var(--accent-primary-border);
   color: var(--accent-primary);
   transform: scale(1.1);

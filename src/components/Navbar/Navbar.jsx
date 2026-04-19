@@ -11,7 +11,6 @@ const NAV_LINKS = [
   { label: 'Blogs',        href: '#blogs' },
   { label: 'Experience',   href: '#experience' },
   { label: 'Achievements', href: '#achievements' },
-  { label: 'Terminal',     href: '#terminal' },
   { label: 'Contact',      href: '#contact' },
 ];
 
@@ -73,9 +72,17 @@ export default function Navbar() {
         <div className="nav-right">
           <Magnetic strength={0.2}>
             <a href={PERSONAL_INFO.resumePdf} className="nav-resume-btn" download="Abhijeet_Singh_Rana_Resume.pdf">
-              Resume ↓
+              Resume <span style={{ marginLeft: '4px' }}>↓</span>
             </a>
           </Magnetic>
+
+          <a href="#terminal" className="nav-icon-btn" aria-label="Open Terminal Playground">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <polyline points="4 17 10 11 4 5" />
+              <line x1="12" y1="19" x2="20" y2="19" />
+            </svg>
+          </a>
+
           <button className="theme-toggle" onClick={toggleTheme} aria-label="Toggle theme">
             <span className="theme-icon">{theme === 'dark' ? '☀' : '◑'}</span>
           </button>
