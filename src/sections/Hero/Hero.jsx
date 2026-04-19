@@ -86,14 +86,13 @@ export default function Hero() {
                  <span className="code-title">developer.js</span>
                </div>
                <pre className="code-body">
-                 <code>
-<span className="token-keyword">const</span> <span className="token-variable">abhijeet</span> = {'{'}
-  role: <span className="token-string">'Backend Engineer'</span>,
-  stack: [<span className="token-string">'Node.js'</span>, <span className="token-string">'React'</span>],
-  caffeineLevel: <span className="token-number">99.9</span>,
-  status: <span className="token-string">'Building APIs'</span>
-{'}'};
-                 </code>
+                 <code>{
+<><span className="token-keyword">const</span> <span className="token-variable">abhijeet</span> = {'{\n'}
+  role: <span className="token-string">'Backend Engineer'</span>,{'\n'}
+  stack: [<span className="token-string">'Node.js'</span>, <span className="token-string">'React'</span>],{'\n'}
+  status: <span className="token-string">'Building APIs'</span>{'\n'}
+{'}'};</>
+                 }</code>
                </pre>
              </TiltCard>
            </motion.div>

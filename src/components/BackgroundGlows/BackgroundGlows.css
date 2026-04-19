@@ -117,3 +117,32 @@
   from { opacity: 0; }
   to { opacity: 1; }
 }
+
+/* Floating Dev Symbols */
+.floating-symbols-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.dev-symbol {
+  position: absolute;
+  bottom: -50px;
+  font-family: var(--font-mono);
+  color: var(--accent-primary);
+  opacity: 0;
+  animation: driftUp linear infinite;
+}
+
+[data-theme="light"] .dev-symbol {
+  color: #032f62;
+}
+
+@keyframes driftUp {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10% { opacity: var(--start-opacity, 0.2); }
+  90% { opacity: var(--start-opacity, 0.2); }
+  100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+}

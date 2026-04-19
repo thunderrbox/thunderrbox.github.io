@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
-import './BackgroundGlows.css'; // We'll move the complex CSS here to keep index.css clean
+import FloatingSymbols from './FloatingSymbols.jsx';
+import './BackgroundGlows.css';
 
 export default function BackgroundGlows() {
   const mouseX = useMotionValue(0);
@@ -65,6 +66,9 @@ export default function BackgroundGlows() {
           }}
         />
       )}
+
+      {/* Endlessly Floating Developer Symbols */}
+      <FloatingSymbols />
 
       {/* Explosive Click Ripples in the Background */}
       {ripples.map(ripple => (
