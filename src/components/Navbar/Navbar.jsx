@@ -11,6 +11,7 @@ const NAV_LINKS = [
   { label: 'Blogs',        href: '#blogs' },
   { label: 'Experience',   href: '#experience' },
   { label: 'Achievements', href: '#achievements' },
+  { label: 'Terminal',     href: '#terminal' },
   { label: 'Contact',      href: '#contact' },
 ];
 
@@ -72,7 +73,7 @@ export default function Navbar() {
         <div className="nav-right">
           <Magnetic strength={0.2}>
             <a href={PERSONAL_INFO.resumePdf} className="nav-resume-btn" download="Abhijeet_Singh_Rana_Resume.pdf">
-              Resume
+              Resume ↓
             </a>
           </Magnetic>
           <button className="theme-toggle" onClick={toggleTheme} aria-label="Toggle theme">
