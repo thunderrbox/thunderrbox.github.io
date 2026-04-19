@@ -1,3 +1,4 @@
+import BackgroundGlows from './components/BackgroundGlows/BackgroundGlows.jsx';
 import CustomCursor from './components/CustomCursor/CustomCursor.jsx';
 import Navbar from './components/Navbar/Navbar.jsx';
 import SocialSidebar from './components/SocialSidebar/SocialSidebar.jsx';
@@ -19,8 +20,7 @@ import Footer from './sections/Footer/Footer.jsx';
 function App() {
   return (
     <>
-      <div className="ambient-glow-left" />
-      <div className="ambient-glow-right" />
+      <BackgroundGlows />
       
       <CustomCursor />
       
