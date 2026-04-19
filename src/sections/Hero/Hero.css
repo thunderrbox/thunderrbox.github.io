@@ -62,17 +62,15 @@
 
 .hero-name-line {
   display: block;
-  opacity: 0;
-  animation: fadeInUp 0.9s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  /* Managed by framer-motion */
 }
 
 .hero-name-first {
-  animation-delay: 0.3s;
   color: var(--text-primary);
 }
 
 .hero-name-last {
-  animation-delay: 0.45s;
+  color: var(--text-primary); /* Gradient applies directly to the text inside */
 }
 
 /* Role & Meta */

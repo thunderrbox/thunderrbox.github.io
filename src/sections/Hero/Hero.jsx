@@ -1,4 +1,6 @@
+import { motion } from 'framer-motion';
 import { PERSONAL_INFO } from '../../data/personalInfo.js';
+import Magnetic from '../../components/Magnetic/Magnetic.jsx';
 import './Hero.css';
 
 export default function Hero() {
@@ -13,10 +15,23 @@ export default function Hero() {
 
         {/* Giant name */}
         <h1 className="hero-name">
-          <span className="hero-name-line hero-name-first">{PERSONAL_INFO.firstName}</span>
-          <span className="hero-name-line hero-name-last">
+          <motion.div 
+            className="hero-name-line hero-name-first"
+            initial={{ opacity: 0, y: 50, rotateX: 45 }}
+            animate={{ opacity: 1, y: 0, rotateX: 0 }}
+            transition={{ duration: 0.8, delay: 0.1, type: "spring", bounce: 0.3 }}
+          >
+            {PERSONAL_INFO.firstName}
+          </motion.div>
+          
+          <motion.div 
+            className="hero-name-line hero-name-last"
+            initial={{ opacity: 0, y: 50, rotateX: 45 }}
+            animate={{ opacity: 1, y: 0, rotateX: 0 }}
+            transition={{ duration: 0.8, delay: 0.25, type: "spring", bounce: 0.3 }}
+          >
             <span className="gradient-text">{PERSONAL_INFO.lastName}</span>
-          </span>
+          </motion.div>
         </h1>
 
         {/* Role & tagline */}
@@ -31,13 +46,17 @@ export default function Hero() {
         </p>
 
         <div className="hero-actions">
-          <a href="#projects" className="btn-primary">
-            View Projects
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
-          </a>
-          <a href="#contact" className="btn-outline">
-            Get in Touch
-          </a>
+          <Magnetic strength={0.2}>
+            <a href="#projects" className="btn-primary">
+              View Projects
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+          </Magnetic>
+          <Magnetic strength={0.4}>
+            <a href="#contact" className="btn-outline">
+              Get in Touch
+            </a>
+          </Magnetic>
         </div>
       </div>
 

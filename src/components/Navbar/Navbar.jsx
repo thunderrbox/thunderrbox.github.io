@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { PERSONAL_INFO } from '../../data/personalInfo.js';
 import { useScrollProgress } from '../../hooks/useScrollProgress.js';
+import Magnetic from '../Magnetic/Magnetic.jsx';
 import './Navbar.css';
 
 const NAV_LINKS = [
@@ -62,14 +63,18 @@ export default function Navbar() {
         {/* Desktop Links */}
         <div className="nav-desktop-links">
           {NAV_LINKS.map(l => (
-            <a key={l.href} href={l.href} className="nav-desktop-link">{l.label}</a>
+            <Magnetic key={l.href} strength={0.3}>
+              <a href={l.href} className="nav-desktop-link">{l.label}</a>
+            </Magnetic>
           ))}
         </div>
 
         <div className="nav-right">
-          <a href={PERSONAL_INFO.resumePdf} className="nav-resume-btn" download="Abhijeet_Singh_Rana_Resume.pdf">
-            Resume
-          </a>
+          <Magnetic strength={0.2}>
+            <a href={PERSONAL_INFO.resumePdf} className="nav-resume-btn" download="Abhijeet_Singh_Rana_Resume.pdf">
+              Resume
+            </a>
+          </Magnetic>
           <button className="theme-toggle" onClick={toggleTheme} aria-label="Toggle theme">
             <span className="theme-icon">{theme === 'dark' ? '☀' : '◑'}</span>
           </button>
