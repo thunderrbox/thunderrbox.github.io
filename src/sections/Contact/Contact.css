@@ -134,3 +134,12 @@
   justify-content: center;
   width: 100%;
 }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+

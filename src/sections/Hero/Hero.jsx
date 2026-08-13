@@ -58,9 +58,14 @@ export default function Hero() {
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
               </a>
             </Magnetic>
+            <Magnetic strength={0.3}>
+              <a href={PERSONAL_INFO.resumePdf} className="btn-outline" download="Abhijeet_Singh_Rana_Resume.pdf">
+                Download Resume ↓
+              </a>
+            </Magnetic>
             <Magnetic strength={0.4}>
-              <a href="#contact" className="btn-outline">
-                Get in Touch
+              <a href="#contact" className="btn-ghost">
+                Contact
               </a>
             </Magnetic>
           </div>

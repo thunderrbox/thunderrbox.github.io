@@ -346,3 +346,12 @@
   gap: 12px;
   flex-wrap: wrap;
 }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .project-story-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+

@@ -7,8 +7,8 @@ import './Navbar.css';
 const NAV_LINKS = [
   { label: 'About',        href: '#about' },
   { label: 'Projects',     href: '#projects' },
+  { label: 'GitHub',       href: '#github' },
   { label: 'Skills',       href: '#skills' },
-  { label: 'Blogs',        href: '#blogs' },
   { label: 'Experience',   href: '#experience' },
   { label: 'Achievements', href: '#achievements' },
   { label: 'Contact',      href: '#contact' },

@@ -7,12 +7,11 @@ import GridDivider from './components/GridDivider/GridDivider.jsx';
 import Hero from './sections/Hero/Hero.jsx';
 import About from './sections/About/About.jsx';
 import Projects from './sections/Projects/Projects.jsx';
+import GitHub from './sections/GitHub/GitHub.jsx';
 import Skills from './sections/Skills/Skills.jsx';
-import Blogs from './sections/Blogs/Blogs.jsx';
 import Experience from './sections/Experience/Experience.jsx';
 import Education from './sections/Education/Education.jsx';
 import Achievements from './sections/Achievements/Achievements.jsx';
-import TerminalSection from './sections/TerminalSection/TerminalSection.jsx';
 import Resume from './sections/Resume/Resume.jsx';
 import Contact from './sections/Contact/Contact.jsx';
 import Footer from './sections/Footer/Footer.jsx';
@@ -35,17 +34,15 @@ function App() {
         <GridDivider />
         <Projects />
         <GridDivider />
-        <Skills />
+        <GitHub />
         <GridDivider />
-        <Blogs />
+        <Skills />
         <GridDivider />
         <Experience />
         <GridDivider />
         <Education />
         <GridDivider />
         <Achievements />
-        <GridDivider />
-        <TerminalSection />
         <GridDivider />
         <Resume />
         <GridDivider />

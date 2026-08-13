@@ -78,3 +78,17 @@
   color: var(--accent-primary);
   font-weight: 600;
 }
+
+/* Responsive */
+@media (max-width: 640px) {
+  .exp-card {
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px;
+  }
+
+  .exp-card-left {
+    width: 100%;
+  }
+}
+
