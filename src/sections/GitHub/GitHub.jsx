@@ -4,6 +4,16 @@ import './GitHub.css';
 
 const PINNED_LIVE_REPOS = [
   {
+    name: 'CodeInsight-Engine',
+    full_name: 'thunderrbox/CodeInsight-Engine',
+    description: 'Docker-sandboxed online judge executing untrusted code in network-isolated containers. Uses BullMQ and Redis for queue management, and parses AST metrics for code quality scoring.',
+    language: 'TypeScript',
+    html_url: 'https://github.com/thunderrbox/CodeInsight-Engine',
+    homepage: null,
+    status: 'Ongoing Project',
+    topics: ['docker', 'redis', 'bullmq', 'ast-parser', 'online-judge'],
+  },
+  {
     name: 'Dispatchly',
     full_name: 'thunderrbox/Dispatchly',
     description: 'Full-stack last-mile delivery management platform. Auto-detects zones, computes volumetric rates, and assigns nearest agent via Haversine distance. Built with Next.js, Prisma & PostgreSQL.',

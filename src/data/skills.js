@@ -1,34 +1,34 @@
 export const SKILL_GROUPS = [
   {
     label: 'Languages',
-    skills: ['C++', 'C', 'JavaScript', 'TypeScript', 'Python', 'Java'],
+    skills: ['Java', 'C++', 'JavaScript', 'SQL', 'Python'],
   },
   {
     label: 'Backend',
-    skills: ['Node.js', 'Express.js', 'REST APIs', 'Auth / JWT', 'BullMQ'],
+    skills: ['Node.js', 'Express.js', 'REST API Design', 'Socket.io', 'BullMQ'],
   },
   {
     label: 'Frontend',
-    skills: ['React.js', 'Next.js', 'HTML5', 'CSS3', 'Tailwind CSS'],
+    skills: ['React.js', 'Next.js 14', 'HTML5', 'CSS3', 'Tailwind CSS'],
   },
   {
     label: 'Databases',
-    skills: ['PostgreSQL', 'MongoDB', 'MySQL', 'Redis'],
+    skills: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'Prisma ORM'],
   },
   {
     label: 'DevOps & Tools',
-    skills: ['Docker', 'Git', 'GitHub', 'Postman', 'Linux', 'VS Code'],
+    skills: ['Docker', 'Git/GitHub', 'CI/CD', 'Linux', 'Vercel', 'Postman'],
   },
   {
-    label: 'DSA & Algorithms',
-    skills: ['Dynamic Programming', 'Graphs & Trees', 'Sliding Window', 'Two Pointers', 'Recursion & Backtracking', 'Heaps & Priority Queues'],
+    label: 'Core CS & DSA',
+    skills: ['Data Structures & Algorithms', 'Object-Oriented Programming', 'DBMS', 'Computer Networks', 'System Design'],
   },
 ];
 
 export const EXPLORING = [
-  'System Design',
-  'AWS',
+  'Microservices',
+  'Agentic AI',
+  'Vector Databases for RAG',
   'Kubernetes',
-  'TypeScript (deep-dive)',
   'Redis Advanced Patterns',
 ];

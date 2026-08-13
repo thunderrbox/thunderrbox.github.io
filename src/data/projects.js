@@ -1,6 +1,28 @@
 export const PROJECTS = [
   {
     id: 1,
+    title: 'CodeInsight',
+    subtitle: 'Sandboxed Online Judge & Code Quality Engine',
+    problem: 'Running untrusted user code safely while scoring it for complexity and styling standards requires strict resource isolation and static syntax profiling.',
+    solution: 'Architected a monorepo online-judge engine queueing code submissions via BullMQ/Redis and executing them inside network-isolated, resource-capped Docker containers (CPU quotas, memory limits, read-only rootfs) across 6 languages.',
+    architecture: 'React.js → Node.js (Express) → BullMQ & Redis → Docker Sandboxes → PostgreSQL',
+    impact: 'Monorepo code engine capable of compiling & running user submissions in real-time, generating 0-100 quality scores.',
+    techDecisions: [
+      { tech: 'Docker Sandboxes', why: 'Provides secure isolation boundaries with strict memory and CPU resource caps for running untrusted code' },
+      { tech: 'BullMQ + Redis', why: 'Manages async job queuing and execution flow without blocking main backend API threads' },
+      { tech: 'AST Parsing (complexity scoring)', why: 'Analyzes code logic structures statically for comment ratios and syntax metrics' }
+    ],
+    stack: ['Node.js', 'PostgreSQL', 'Redis', 'BullMQ', 'Docker', 'React'],
+    type: 'backend',
+    featured: true,
+    status: 'ongoing',
+    live: false,
+    year: '2025 — Present',
+    github: 'https://github.com/thunderrbox/CodeInsight-Engine',
+    demo: null,
+  },
+  {
+    id: 2,
     title: 'Dispatchly',
     subtitle: 'Full-Stack Last-Mile Delivery Management Platform',
     problem: 'Last-mile delivery operations suffer from manual bottlenecks in zone detection, static rate computation, and slow agent assignment.',
@@ -22,7 +44,7 @@ export const PROJECTS = [
     demo: 'https://dispatchlyhey.vercel.app',
   },
   {
-    id: 2,
+    id: 3,
     title: 'AeroPulse',
     subtitle: 'Live Telemetry & Flight Tracking Web Platform',
     problem: 'Visualizing flight operations and telemetry data in real-time requires performant, responsive UI components with low API latency.',
@@ -43,7 +65,7 @@ export const PROJECTS = [
     demo: 'https://aero-pulse-nine.vercel.app',
   },
   {
-    id: 3,
+    id: 4,
     title: 'forge-kanban',
     subtitle: 'Full-Stack Workflow & Task Management Engine',
     problem: 'Teams lack lightweight, self-hostable project boards that support rich drag-and-drop operations without enterprise costs.',
@@ -64,7 +86,7 @@ export const PROJECTS = [
     demo: 'https://kanban-eight-opal.vercel.app',
   },
   {
-    id: 4,
+    id: 5,
     title: 'AlgoScheduler',
     subtitle: 'CPU Scheduling Simulator with Gantt Visualizer',
     problem: 'Visualizing how operating systems handle process execution and dynamic process prioritization can be difficult to demonstrate theoretically.',
@@ -85,7 +107,7 @@ export const PROJECTS = [
     demo: null,
   },
   {
-    id: 5,
+    id: 6,
     title: 'MediGuide',
     subtitle: 'Medicine Delivery & Consultation Platform',
     problem: 'Healthcare platforms need integrated workflows connecting doctor appointments, medicine delivery, and voice consultation.',
@@ -106,7 +128,7 @@ export const PROJECTS = [
     demo: null,
   },
   {
-    id: 6,
+    id: 7,
     title: 'LeetCode- Solutions Repository',
     subtitle: '500+ Curated C++ Algorithmic Solutions',
     problem: 'A structured reference system is necessary to master competitive programming patterns and document complexity analysis.',

@@ -6,6 +6,7 @@
   padding: 24px 0;
   position: relative;
   background: var(--bg-primary);
+  --marquee-speed: 30s;
 }
 
 /* Fade edges */
@@ -40,17 +41,26 @@
   animation-play-state: paused;
 }
 
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
 .marquee-content {
   display: flex;
   align-items: center;
-  gap: 0;
   flex-shrink: 0;
 }
 
-.marquee-content > span {
+.marquee-item-wrapper {
   display: inline-flex;
   align-items: center;
-  gap: 40px;
+  gap: 30px;
+  padding: 0 15px;
 }
 
 .marquee-item {
@@ -60,7 +70,6 @@
   color: var(--text-primary);
   white-space: nowrap;
   letter-spacing: -0.01em;
-  padding: 0 20px;
 }
 
 .marquee-dot {

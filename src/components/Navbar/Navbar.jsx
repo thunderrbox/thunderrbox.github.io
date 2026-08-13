@@ -11,6 +11,7 @@ const NAV_LINKS = [
   { label: 'Skills',       href: '#skills' },
   { label: 'Experience',   href: '#experience' },
   { label: 'Achievements', href: '#achievements' },
+  { label: 'Resume',       href: '#resume' },
   { label: 'Contact',      href: '#contact' },
 ];
 
@@ -70,12 +71,6 @@ export default function Navbar() {
         </div>
 
         <div className="nav-right">
-          <Magnetic strength={0.2}>
-            <a href={PERSONAL_INFO.resumePdf} className="nav-resume-btn" download="Abhijeet_Singh_Rana_Resume.pdf">
-              Resume <span style={{ marginLeft: '4px' }}>↓</span>
-            </a>
-          </Magnetic>
-
           <a href="#terminal" className="nav-icon-btn" aria-label="Open Terminal Playground">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <polyline points="4 17 10 11 4 5" />
@@ -118,14 +113,6 @@ export default function Navbar() {
           </div>
 
           <div className="nav-overlay-footer">
-            <a
-              href={PERSONAL_INFO.resumePdf}
-              className="btn-primary"
-              download="Abhijeet_Singh_Rana_Resume.pdf"
-              onClick={() => setMenuOpen(false)}
-            >
-              Download Resume ↓
-            </a>
             <div className="nav-overlay-socials">
               <a href={PERSONAL_INFO.github} target="_blank" rel="noopener noreferrer">GitHub</a>
               <a href={PERSONAL_INFO.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>

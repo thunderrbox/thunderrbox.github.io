@@ -13,9 +13,9 @@ export default function MarqueeStats() {
         {[0, 1].map(setIdx => (
           <div className="marquee-content" key={setIdx}>
             {allItems.map((item, i) => (
-              <span key={`${setIdx}-${i}`}>
+              <span className="marquee-item-wrapper" key={`${setIdx}-${i}`}>
                 <span className="marquee-item">{item}</span>
-                {i < allItems.length - 1 && <span className="marquee-dot" />}
+                <span className="marquee-dot" />
               </span>
             ))}
           </div>
