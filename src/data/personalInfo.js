@@ -1,20 +1,21 @@
 export const PERSONAL_INFO = {
   name: 'Abhijeet Singh Rana',
-  firstName: 'Abhijeet',
-  lastName: 'Singh Rana',
+  firstName: 'ABHIJEET SINGH',
+  lastName: 'RANA',
   handle: 'thunderrbox',
-  title: 'Backend Engineer',
-  tagline: 'Building production-grade systems with DSA-hardened thinking.',
-  heroSubtitle: 'I architect scalable backend systems, solve complex algorithmic problems, and write code that runs in production — not just in demos.',
+  title: 'Full-Stack & Backend Software Engineer',
+  tagline: 'Building scalable web applications, microservices, and AI integrations.',
+  heroSubtitle: 'B.Tech CSE student at PSIT Kanpur (Graduating 2027). Obsessed with designing end-to-end architectures, Docker-sandboxed execution engines, and full-stack web platforms.',
   
-  bio: "I'm a Software Engineer from Kanpur, India, obsessed with building things that work at scale. From Docker-sandboxed execution engines to graph-based scheduling algorithms, I focus on systems that are correct, efficient, and production-ready.",
-  bioExtended: "With 500+ algorithmic problems solved and a LeetCode peak rating of 1590, I bring competitive programming rigor to every system I design. I believe great backend engineering isn't just about making things work — it's about making them work reliably under pressure.",
+  bio: "I'm a Full-Stack & Backend Developer based in Kanpur, India, specializing in building high-performance web platforms and scalable backend architectures. Currently pursuing B.Tech in Computer Science & Engineering at PSIT Kanpur.",
+  bioExtended: "With 500+ algorithmic problems solved and a peak LeetCode rating of 1590, I bring computational rigor and clean architecture to every system — from Next.js delivery management platforms to LLM & RAG integrations.",
   
-  positioning: 'Production-grade code. DSA-hardened thinking. Systems that scale.',
-  currentlyBuilding: 'Code & Feedback Platform — Docker · Redis · BullMQ',
+  positioning: 'Full-Stack Engineering. Microservices. Scalable Architecture.',
+  currentlyBuilding: 'Full-Stack Platforms & AI-Powered Microservices',
   
   college: 'Pranveer Singh Institute of Technology, Kanpur',
   degree: 'B.Tech, Computer Science & Engineering',
+  gradYear: '2027',
   cgpa: '7.25 / 10',
   location: 'Kanpur, Uttar Pradesh, India',
   phone: '+91 9696146006',
@@ -27,17 +28,17 @@ export const PERSONAL_INFO = {
   resumePdf: '/resume.pdf',
   
   stats: [
-    { value: 500, suffix: '+', label: 'Problems Solved' },
-    { value: 1590, suffix: '', label: 'LeetCode Peak' },
-    { value: 3, suffix: '+', label: 'Production Projects' },
-    { value: 6, suffix: '', label: 'Scheduling Algorithms' },
+    { value: 500, suffix: '+', label: 'DSA Solved' },
+    { value: 1590, suffix: '', label: 'LeetCode Rating' },
+    { value: 4, suffix: '+', label: 'Live & Active Apps' },
+    { value: 2027, suffix: '', label: 'Graduation Year' },
   ],
 
   highlights: [
-    'Docker-sandboxed execution engine',
-    'Redis + BullMQ async pipelines',
-    '6 CPU scheduling algorithms from scratch',
-    'Graph-based dependency resolution',
-    'ISRO Space Hackathon participant',
+    'Dispatchly — Live Last-Mile Delivery Management System',
+    'AeroPulse — Live Flight & Aero Telemetry Dashboard',
+    'forge-kanban — Live Full-Stack Laravel Kanban Engine',
+    'Docker-sandboxed untrusted code execution engine',
+    '500+ Algorithmic Solutions in C++ (LeetCode 1590)',
   ],
 };

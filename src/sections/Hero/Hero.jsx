@@ -13,15 +13,15 @@ export default function Hero() {
           {/* Availability pill */}
           <div className="hero-pill">
             <span className="hero-status-dot" />
-            Available for Opportunities
+            Available for Engineering Roles & Internships
           </div>
 
-          {/* Giant name */}
+          {/* Giant name: Line 1 = ABHIJEET SINGH, Line 2 = RANA */}
           <h1 className="hero-name">
             <motion.div 
               className="hero-name-line hero-name-first"
-              initial={{ opacity: 0, y: 50, rotateX: 45 }}
-              animate={{ opacity: 1, y: 0, rotateX: 0 }}
+              initial={{ opacity: 0, y: 50 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.1, type: "spring", bounce: 0.3 }}
             >
               {PERSONAL_INFO.firstName}
@@ -29,19 +29,19 @@ export default function Hero() {
             
             <motion.div 
               className="hero-name-line hero-name-last"
-              initial={{ opacity: 0, y: 50, rotateX: 45 }}
-              animate={{ opacity: 1, y: 0, rotateX: 0 }}
+              initial={{ opacity: 0, y: 50 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.25, type: "spring", bounce: 0.3 }}
             >
               <span className="gradient-text">{PERSONAL_INFO.lastName}</span>
             </motion.div>
           </h1>
 
-          {/* Role & tagline */}
+          {/* Role & Meta */}
           <div className="hero-meta">
             <span className="hero-role">{PERSONAL_INFO.title}</span>
             <span className="hero-divider-dot">•</span>
-            <span className="hero-location">{PERSONAL_INFO.location.split(',')[0]}</span>
+            <span className="hero-location">{PERSONAL_INFO.college.split(',')[0]} (2027)</span>
           </div>
 
           <Typewriter 
@@ -65,42 +65,40 @@ export default function Hero() {
             </Magnetic>
             <Magnetic strength={0.4}>
               <a href="#contact" className="btn-ghost">
-                Contact
+                Contact Me
               </a>
             </Magnetic>
           </div>
         </div>
 
-        {/* Right side interactive visuals */}
+        {/* Right side framed avatar & code visuals — no overlapping or clipping */}
         <div className="hero-visuals">
-           <motion.div 
-             className="hero-avatar-wrapper"
-             animate={{ y: [0, -15, 0] }}
-             transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-           >
-             <img src="/hero-avatar.png" alt="Developer Avatar" className="hero-avatar" />
-             
-             {/* Interactive Code Floating Card */}
-             <TiltCard className="hero-code-card" options={{ max: 15, scale: 1.05 }}>
-               <div className="code-header">
-                 <div className="code-dots">
-                   <span className="code-dot dot-r"></span>
-                   <span className="code-dot dot-y"></span>
-                   <span className="code-dot dot-g"></span>
-                 </div>
-                 <span className="code-title">developer.js</span>
-               </div>
-               <pre className="code-body">
-                 <code>{
+          <div className="hero-avatar-frame">
+            <div className="hero-avatar-glow" />
+            <img src="/hero-avatar.png" alt="Abhijeet Singh Rana" className="hero-avatar-img" />
+            
+            {/* Embedded Floating Code Card */}
+            <TiltCard className="hero-code-card" options={{ max: 10, scale: 1.02 }}>
+              <div className="code-header">
+                <div className="code-dots">
+                  <span className="code-dot dot-r" />
+                  <span className="code-dot dot-y" />
+                  <span className="code-dot dot-g" />
+                </div>
+                <span className="code-title">engineer.ts</span>
+              </div>
+              <pre className="code-body">
+                <code>{
 <><span className="token-keyword">const</span> <span className="token-variable">abhijeet</span> = {'{\n'}
-  role: <span className="token-string">'Backend Engineer'</span>,{'\n'}
-  stack: [<span className="token-string">'Node.js'</span>, <span className="token-string">'React'</span>],{'\n'}
-  status: <span className="token-string">'Building APIs'</span>{'\n'}
+  name: <span className="token-string">'ABHIJEET SINGH RANA'</span>,{'\n'}
+  role: <span className="token-string">'Full-Stack & Backend SDE'</span>,{'\n'}
+  liveApps: [<span className="token-string">'Dispatchly'</span>, <span className="token-string">'AeroPulse'</span>],{'\n'}
+  dsaSolved: <span className="token-number">500</span>{'\n'}
 {'}'};</>
-                 }</code>
-               </pre>
-             </TiltCard>
-           </motion.div>
+                }</code>
+              </pre>
+            </TiltCard>
+          </div>
         </div>
       </div>
 
