@@ -13,11 +13,11 @@ export default function Typewriter({ text, speed = 50, delay = 0, className = ''
   useEffect(() => {
     if (!started) return;
     
-    let i = 0;
+    let currentIndex = 0;
     const typingInterval = setInterval(() => {
-      if (i < text.length) {
-        setDisplayedText(prev => prev + text.charAt(i));
-        i++;
+      if (currentIndex < text.length) {
+        currentIndex++;
+        setDisplayedText(text.substring(0, currentIndex));
       } else {
         clearInterval(typingInterval);
       }
